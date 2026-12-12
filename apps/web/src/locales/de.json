@@ -518,7 +518,6 @@
   "widget.chat.loadingOlder": "Wird geladen…",
   "widget.chat.offline": "Wir antworten per E-Mail",
   "widget.chat.offline.backAt": "Wieder erreichbar: {when}",
-  "widget.chat.offline.noEmail": "Wir sind gerade nicht erreichbar. Hinterlassen Sie eine Nachricht, und wir antworten Ihnen hier, sobald wir zurück sind.",
   "widget.chat.online": "Wir sind online",
   "widget.chat.placeholder": "Nachricht eingeben…",
   "widget.chat.seen": "Gelesen",

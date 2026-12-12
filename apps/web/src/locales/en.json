@@ -518,7 +518,6 @@
   "widget.chat.loadingOlder": "Loading…",
   "widget.chat.offline": "We'll reply by email",
   "widget.chat.offline.backAt": "Back {when}",
-  "widget.chat.offline.noEmail": "We're away right now. Leave a message and we'll reply here when we're back.",
   "widget.chat.online": "We're online",
   "widget.chat.placeholder": "Type your message…",
   "widget.chat.seen": "Seen",

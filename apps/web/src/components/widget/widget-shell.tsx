@@ -158,10 +158,7 @@ export function WidgetShell({
             </button>
           )}
           {activeTab !== 'home' && !hideTitle && (
-            <h2
-              className="widget-shell-titre truncate text-[22px] font-normal leading-none text-foreground"
-              style={{ fontFamily: "'Glass Antiqua', Georgia, serif" }}
-            >
+            <h2 className="widget-shell-titre truncate text-[16px] font-medium leading-none text-foreground">
               {activeTab === 'feedback' ? (
                 <FormattedMessage id="widget.shell.heading.feedback" defaultMessage="Your ideas" />
               ) : activeTab === 'help' ? (

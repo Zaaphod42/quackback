@@ -518,7 +518,6 @@
   "widget.chat.loadingOlder": "Laden…",
   "widget.chat.offline": "Wij antwoorden per e-mail",
   "widget.chat.offline.backAt": "Terug op {when}",
-  "widget.chat.offline.noEmail": "Wij zijn momenteel niet beschikbaar. Laat een bericht achter en wij antwoorden hier zodra wij terug zijn.",
   "widget.chat.online": "Wij zijn online",
   "widget.chat.placeholder": "Typ uw bericht…",
   "widget.chat.seen": "Gezien",

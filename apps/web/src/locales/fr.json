@@ -518,7 +518,6 @@
   "widget.chat.loadingOlder": "Chargement…",
   "widget.chat.offline": "Nous répondrons par e-mail",
   "widget.chat.offline.backAt": "De retour {when}",
-  "widget.chat.offline.noEmail": "Nous sommes absents pour le moment. Laissez-nous un message et nous vous répondrons ici à notre retour.",
   "widget.chat.online": "Nous sommes en ligne",
   "widget.chat.placeholder": "Saisissez votre message…",
   "widget.chat.seen": "Vu",

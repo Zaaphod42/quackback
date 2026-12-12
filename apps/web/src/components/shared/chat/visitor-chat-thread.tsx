@@ -137,7 +137,6 @@ export function VisitorChatThread({
   const [conversationId, setConversationId] = useState<ConversationId | null>(null)
   const [messages, setMessages] = useState<ChatMessageDTO[]>([])
   const [welcomeMessage, setWelcomeMessage] = useState<string | null>(null)
-  const [offlineMessage, setOfflineMessage] = useState<string | null>(null)
   const [teamName, setTeamName] = useState<string | null>(null)
   const [agentReadAt, setAgentReadAt] = useState<string | null>(null)
   // Pre-chat email capture (anonymous visitors). Data-driven: identified
@@ -147,7 +146,6 @@ export function VisitorChatThread({
   const [emailInput, setEmailInput] = useState('')
   // Whether an offline reply could actually reach this visitor by email — drives
   // the offline copy so the surface never promises email it can't send.
-  const [canEmailReply, setCanEmailReply] = useState(false)
   // Older-message pagination.
   const [hasMoreOlder, setHasMoreOlder] = useState(false)
   const [loadingOlder, setLoadingOlder] = useState(false)
@@ -265,10 +263,8 @@ export function VisitorChatThread({
         })
         if (cancelled) return
         setWelcomeMessage(res.welcomeMessage)
-        setOfflineMessage(res.offlineMessage)
         setTeamName(res.teamName)
         setPreChatMode(res.preChatEmail)
-        setCanEmailReply(res.canEmailVisitor)
         setEmailKnown(res.visitorHasEmail)
         setHasMoreOlder(res.hasMore)
         setConversationId((res.conversation?.id as ConversationId | undefined) ?? null)
@@ -458,10 +454,8 @@ export function VisitorChatThread({
   const needsEmail =
     preChatMode !== 'off' && !emailKnown && !conversationId && messages.length === 0
   const emailBlocksSend = preChatMode === 'required' && needsEmail && !emailValid
-  // Show the offline hint when the team is away. When we can email a reply, only
-  // echo the admin's message if one is set; when we can't, always show the
-  // neutral "we'll reply here" note instead of a false email promise.
-  const showOfflineHint = !available && (canEmailReply ? Boolean(offlineMessage) : true)
+  // Only the return time is shown when the team is away: no "we're away" sentence (Seb 2026-12-12).
+  const showOfflineHint = !available && Boolean(reopenLabel)
 
   // Flatten the thread into virtualized rows. anchorTo:'end' + followOnAppend
   // keep the view pinned to the newest message and stick to the bottom as
@@ -867,30 +861,16 @@ export function VisitorChatThread({
         </div>
       )}
 
-      {/* Offline hint (see showOfflineHint): echo the admin's email-promising
-          message only when a reply can actually reach them; otherwise a neutral
-          "reply here" note. */}
+      {/* Return time only, when the team is away (see showOfflineHint). */}
       {showOfflineHint && (
         <div className="px-4 pt-2 text-center text-[11px] text-muted-foreground/70">
           <p>
-            {canEmailReply ? (
-              offlineMessage
-            ) : (
-              <FormattedMessage
-                id="widget.chat.offline.noEmail"
-                defaultMessage="We're away right now. Leave a message and we'll reply here when we're back."
-              />
-            )}
+            <FormattedMessage
+              id="widget.chat.offline.backAt"
+              defaultMessage="Back {when}"
+              values={{ when: reopenLabel }}
+            />
           </p>
-          {reopenLabel && (
-            <p className="mt-0.5">
-              <FormattedMessage
-                id="widget.chat.offline.backAt"
-                defaultMessage="Back {when}"
-                values={{ when: reopenLabel }}
-              />
-            </p>
-          )}
         </div>
       )}
 
